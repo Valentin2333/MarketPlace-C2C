@@ -18,15 +18,11 @@ export default function RobotCheckGate({ children }: { children: ReactNode }) {
 
   const handleToken = async (token: string) => {
     setStatus("verifying");
-    try {
-      const ok = await verifyTurnstileToken(token);
-      if (ok) {
-        sessionStorage.setItem(PASSED_KEY, "true");
-        setStatus("passed");
-        return;
-      }
-    } catch {
-      // fall through to the error state below
+    const ok = await verifyTurnstileToken(token).catch(() => false);
+    if (ok) {
+      sessionStorage.setItem(PASSED_KEY, "true");
+      setStatus("passed");
+      return;
     }
     setStatus("error");
     setResetSignal((n) => n + 1);

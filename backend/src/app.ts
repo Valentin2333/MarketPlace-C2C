@@ -9,6 +9,7 @@ import favoritesRouter from "./favorites/routes.js";
 import adminRouter from "./admin/routes.js";
 import messagesRouter from "./messages/routes.js";
 import turnstileRouter from "./turnstile/routes.js";
+import salesRouter from "./sales/routes.js";
 
 const app = express();
 
@@ -27,6 +28,7 @@ app.get("/health", (_req, res) => {
 
 app.use("/auth", authRouter);
 app.use("/listings", listingsRouter);
+app.use("/listings", salesRouter);
 app.use("/categories", categoriesRouter);
 app.use("/users", usersRouter);
 app.use("/uploads", uploadsRouter);

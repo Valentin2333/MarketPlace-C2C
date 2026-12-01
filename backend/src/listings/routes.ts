@@ -8,10 +8,15 @@ import {
   replaceListingImages,
   getListingOwnerId,
   listActiveCities,
-  setListingStatus,
 } from "../db/listings.js";
+import { setStatusBySeller } from "../db/sales.js";
+import { runSaleExpiry } from "../sales/expiry.js";
 import { createListingReport } from "../db/reports.js";
-import { broadcastToAll, broadcastToAdmins } from "../ws/server.js";
+import {
+  broadcastToAll,
+  broadcastToAdmins,
+  sendToUser,
+} from "../ws/server.js";
 import {
   requireAuth,
   type AuthenticatedRequest,
@@ -69,6 +74,7 @@ router.get("/", async (req, res) => {
 });
 
 router.get("/:id", async (req, res) => {
+  await runSaleExpiry();
   const listing = await getListingById(paramId(req));
   if (!listing) {
     res.status(404).json({ error: "Listing not found" });
@@ -161,10 +167,7 @@ router.put("/:id", requireAuth, async (req: AuthenticatedRequest, res) => {
     return;
   }
 
-  const bodyStatus = (req.body as Record<string, unknown>)?.status;
-  const status = typeof bodyStatus === "string" ? bodyStatus : undefined;
-
-  await updateListing(paramId(req), { ...fields, status });
+  await updateListing(paramId(req), fields);
 
   const images = validateImages(req.body);
   if (images !== undefined) {
@@ -213,7 +216,28 @@ router.patch(
       return;
     }
 
-    await setListingStatus(paramId(req), status);
+    await runSaleExpiry();
+    const result = await setStatusBySeller(paramId(req), status);
+    if (result === "not_found") {
+      res.status(404).json({ error: "Listing not found" });
+      return;
+    }
+    if (result === "sale_confirmed") {
+      res.status(409).json({ error: "A confirmed sale is final" });
+      return;
+    }
+    if (result === "sale_pending") {
+      res.status(409).json({
+        error: "This listing is waiting for the buyer to confirm",
+      });
+      return;
+    }
+
+    if (result.cancelledBuyerId) {
+      sendToUser(result.cancelledBuyerId, "sale:cancelled", {
+        listingId: paramId(req),
+      });
+    }
     res.status(204).send();
   },
 );

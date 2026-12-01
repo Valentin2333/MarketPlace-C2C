@@ -60,7 +60,7 @@ export async function listListings(
     conditions.push(
       filters.status
         ? `l.status = ${addParam(filters.status)}`
-        : `l.status IN ('active', 'sold')`,
+        : `l.status IN ('active', 'reserved', 'sold')`,
     );
   }
 
@@ -200,7 +200,6 @@ export interface UpdateListingInput {
   price: number;
   city: string;
   categoryId: number;
-  status?: string;
 }
 
 export async function updateListing(
@@ -209,16 +208,14 @@ export async function updateListing(
 ): Promise<void> {
   await pool.query(
     `UPDATE listings
-     SET title = $1, description = $2, price = $3, city = $4, category_id = $5,
-         status = COALESCE($6, status)
-     WHERE id = $7`,
+     SET title = $1, description = $2, price = $3, city = $4, category_id = $5
+     WHERE id = $6`,
     [
       input.title,
       input.description,
       input.price,
       input.city,
       input.categoryId,
-      input.status ?? null,
       id,
     ],
   );
@@ -226,16 +223,6 @@ export async function updateListing(
 
 export async function deleteListing(id: string): Promise<void> {
   await pool.query("DELETE FROM listings WHERE id = $1", [id]);
-}
-
-export async function setListingStatus(
-  id: string,
-  status: "active" | "sold",
-): Promise<void> {
-  await pool.query("UPDATE listings SET status = $1 WHERE id = $2", [
-    status,
-    id,
-  ]);
 }
 
 export async function getListingOwnerId(id: string): Promise<string | null> {

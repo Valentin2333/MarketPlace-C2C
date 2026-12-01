@@ -1,13 +1,13 @@
 import { Router } from "express";
 import multer from "multer";
 import { randomUUID } from "node:crypto";
-import { PutObjectCommand, DeleteObjectsCommand } from "@aws-sdk/client-s3";
+import { PutObjectCommand } from "@aws-sdk/client-s3";
 import { r2Client, R2_BUCKET_NAME, R2_PUBLIC_URL } from "../storage/r2.js";
 import {
   getTotalStorageBytes,
   recordUploadedFile,
-  removeUploadedFiles,
 } from "../db/uploadedFiles.js";
+import { deleteOwnedFiles } from "../storage/deleteFiles.js";
 import {
   requireAuth,
   type AuthenticatedRequest,
@@ -73,26 +73,7 @@ router.delete("/", requireAuth, async (req: AuthenticatedRequest, res) => {
     return;
   }
 
-  const prefix = `${req.user!.id}/`;
-  const keys = (urls as string[])
-    .filter((url) => url.startsWith(`${R2_PUBLIC_URL}/`))
-    .map((url) => url.slice(R2_PUBLIC_URL.length + 1))
-    .filter((key) => key.startsWith(prefix));
-
-  if (keys.length === 0) {
-    res.status(204).send();
-    return;
-  }
-
-  await r2Client.send(
-    new DeleteObjectsCommand({
-      Bucket: R2_BUCKET_NAME,
-      Delete: { Objects: keys.map((Key) => ({ Key })) },
-    }),
-  );
-
-  await removeUploadedFiles(keys);
-
+  await deleteOwnedFiles(urls as string[], req.user!.id);
   res.status(204).send();
 });
 
