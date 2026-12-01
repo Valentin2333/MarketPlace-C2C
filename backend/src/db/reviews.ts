@@ -16,6 +16,7 @@ export interface ReviewRow {
 
 export interface OwnReviewRow {
   id: string;
+  saleId: string;
   reviewedUserId: string;
   role: ReviewRole;
   rating: number;
@@ -37,40 +38,18 @@ export interface UserRatingStats {
   soldCount: number;
 }
 
-export interface ReviewableListing {
-  id: string;
-  title: string;
-  sellerId: string;
-  status: string;
-}
-
-// A review becomes public once the other side has reviewed back for the same
-// listing, or once the 30-day review window has closed. Until then it is
-// hidden and can still be edited or deleted by its author.
 const COUNTERPART_EXISTS = `EXISTS (
   SELECT 1 FROM reviews c
-  WHERE c.listing_id = r.listing_id
+  WHERE c.sale_id = r.sale_id
     AND c.reviewer_id = r.reviewed_user_id
-    AND c.reviewed_user_id = r.reviewer_id
 )`;
 
 const IS_PUBLIC = `(r.window_ends_at <= now() OR ${COUNTERPART_EXISTS})`;
 
-const OWN_REVIEW_COLUMNS = `r.id, r.reviewed_user_id AS "reviewedUserId", r.role, r.rating, r.comment,
+const OWN_REVIEW_COLUMNS = `r.id, r.sale_id AS "saleId", r.reviewed_user_id AS "reviewedUserId", r.role, r.rating, r.comment,
   r.window_ends_at AS "windowEndsAt",
   r.created_at AS "createdAt", r.updated_at AS "updatedAt",
   ${IS_PUBLIC} AS "isPublic"`;
-
-export async function getListingForReview(
-  listingId: string,
-): Promise<ReviewableListing | null> {
-  const result = await pool.query<ReviewableListing>(
-    `SELECT id, title, user_id AS "sellerId", status
-     FROM listings WHERE id = $1`,
-    [listingId],
-  );
-  return result.rows[0] ?? null;
-}
 
 export async function hasTwoWayConversation(
   listingId: string,
@@ -91,7 +70,8 @@ export async function hasTwoWayConversation(
 }
 
 export async function upsertReview(input: {
-  listingId: string;
+  saleId: string;
+  listingId: string | null;
   reviewerId: string;
   reviewedUserId: string;
   role: ReviewRole;
@@ -102,15 +82,16 @@ export async function upsertReview(input: {
 }): Promise<OwnReviewRow | null> {
   const result = await pool.query<OwnReviewRow>(
     `INSERT INTO reviews AS r
-       (listing_id, reviewer_id, reviewed_user_id, role, listing_title, rating, comment, window_ends_at)
-     VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
-     ON CONFLICT (listing_id, reviewer_id, reviewed_user_id)
+       (sale_id, listing_id, reviewer_id, reviewed_user_id, role, listing_title, rating, comment, window_ends_at)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+     ON CONFLICT (sale_id, reviewer_id)
      DO UPDATE SET rating = EXCLUDED.rating,
                    comment = EXCLUDED.comment,
                    updated_at = now()
      WHERE NOT ${IS_PUBLIC}
      RETURNING ${OWN_REVIEW_COLUMNS}`,
     [
+      input.saleId,
       input.listingId,
       input.reviewerId,
       input.reviewedUserId,
@@ -126,24 +107,24 @@ export async function upsertReview(input: {
 
 export async function findOwnReview(
   reviewerId: string,
-  listingId: string,
+  saleId: string,
 ): Promise<OwnReviewRow | null> {
   const result = await pool.query<OwnReviewRow>(
     `SELECT ${OWN_REVIEW_COLUMNS}
-     FROM reviews r WHERE r.reviewer_id = $1 AND r.listing_id = $2`,
-    [reviewerId, listingId],
+     FROM reviews r WHERE r.reviewer_id = $1 AND r.sale_id = $2`,
+    [reviewerId, saleId],
   );
   return result.rows[0] ?? null;
 }
 
 export async function deleteOwnReview(
   reviewerId: string,
-  listingId: string,
+  saleId: string,
 ): Promise<boolean> {
   const result = await pool.query(
     `DELETE FROM reviews r
-     WHERE r.reviewer_id = $1 AND r.listing_id = $2 AND NOT ${IS_PUBLIC}`,
-    [reviewerId, listingId],
+     WHERE r.reviewer_id = $1 AND r.sale_id = $2 AND NOT ${IS_PUBLIC}`,
+    [reviewerId, saleId],
   );
   return (result.rowCount ?? 0) > 0;
 }
@@ -198,7 +179,8 @@ export async function getUserRatingStats(
        ROUND(AVG(rating) FILTER (WHERE role = 'seller'), 1)::float AS "sellerAverage",
        COUNT(*) FILTER (WHERE role = 'buyer')::int AS "buyerCount",
        ROUND(AVG(rating) FILTER (WHERE role = 'buyer'), 1)::float AS "buyerAverage",
-       (SELECT COUNT(*)::int FROM listings WHERE user_id = $1 AND status = 'sold') AS "soldCount"
+       (SELECT COUNT(*)::int FROM listing_sales
+        WHERE seller_id = $1 AND status = 'confirmed') AS "soldCount"
      FROM reviews r WHERE r.reviewed_user_id = $1 AND ${IS_PUBLIC}`,
     [userId],
   );
