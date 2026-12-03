@@ -10,6 +10,7 @@ import {
   listActiveCities,
 } from "../db/listings.js";
 import { setStatusBySeller } from "../db/sales.js";
+import { getUserRatingStats } from "../db/reviews.js";
 import { runSaleExpiry } from "../sales/expiry.js";
 import { createListingReport } from "../db/reports.js";
 import {
@@ -80,7 +81,10 @@ router.get("/:id", async (req, res) => {
     res.status(404).json({ error: "Listing not found" });
     return;
   }
-  res.json({ listing });
+  const sellerStats = listing.seller
+    ? await getUserRatingStats(listing.seller.id)
+    : null;
+  res.json({ listing, sellerStats });
 });
 
 function validateListingBody(body: unknown):
