@@ -10,6 +10,7 @@ import adminRouter from "./admin/routes.js";
 import messagesRouter from "./messages/routes.js";
 import turnstileRouter from "./turnstile/routes.js";
 import salesRouter from "./sales/routes.js";
+import reviewsRouter from "./reviews/routes.js";
 
 const app = express();
 
@@ -36,6 +37,7 @@ app.use("/favorites", favoritesRouter);
 app.use("/admin", adminRouter);
 app.use("/messages", messagesRouter);
 app.use("/turnstile", turnstileRouter);
+app.use("/reviews", reviewsRouter);
 
 app.use(
   (

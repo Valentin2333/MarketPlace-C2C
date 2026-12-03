@@ -1,4 +1,5 @@
 import rateLimit from "express-rate-limit";
+import type { AuthenticatedRequest } from "./requireAuth.js";
 
 const skipInTests = (): boolean => process.env.NODE_ENV === "test";
 
@@ -38,4 +39,14 @@ export const turnstileLimiter = rateLimit({
   legacyHeaders: false,
   skip: skipInTests,
   message: { error: "Too many verification attempts. Please try again later." },
+});
+
+export const reviewLimiter = rateLimit({
+  windowMs: 60 * 60 * 1000,
+  limit: 10,
+  standardHeaders: true,
+  legacyHeaders: false,
+  skip: skipInTests,
+  keyGenerator: (req) => (req as AuthenticatedRequest).user!.id,
+  message: { error: "Too many reviews. Please try again later." },
 });

@@ -144,6 +144,14 @@ export async function getLatestSaleFor(
   return result.rows[0] ?? null;
 }
 
+export async function getSaleById(saleId: string): Promise<SaleRow | null> {
+  const result = await pool.query<SaleRow>(
+    `SELECT ${SALE_COLUMNS} FROM listing_sales WHERE id = $1`,
+    [saleId],
+  );
+  return result.rows[0] ?? null;
+}
+
 export async function deleteSoldListings(): Promise<DeletedSoldListing[]> {
   const result = await pool.query<DeletedSoldListing>(
     `WITH due AS (

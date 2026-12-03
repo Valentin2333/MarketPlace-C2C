@@ -7,6 +7,7 @@ import {
   deleteUser,
 } from "../db/users.js";
 import { createUserReport } from "../db/userReports.js";
+import { getUserRatingStats } from "../db/reviews.js";
 import { broadcastToAdmins } from "../ws/server.js";
 import { listUserFileKeys, removeUploadedFiles } from "../db/uploadedFiles.js";
 import { r2Client, R2_BUCKET_NAME } from "../storage/r2.js";
@@ -112,7 +113,8 @@ router.get("/:id", async (req, res) => {
     res.status(404).json({ error: "User not found" });
     return;
   }
-  res.json({ user });
+  const stats = await getUserRatingStats(user.id);
+  res.json({ user, stats });
 });
 
 router.post(
