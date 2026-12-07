@@ -17,6 +17,7 @@ import ConfirmModal from "./ConfirmModal";
 import ReportListingModal from "./ReportListingModal";
 import FavoriteButton from "../../components/Favorites/FavoriteButton";
 import Spinner from "../../components/Spinner/Spinner";
+import RatingSummary from "../../components/Reviews/RatingSummary";
 
 import styles from "./ListingDetailPage.module.css";
 
@@ -306,9 +307,21 @@ export default function ListingDetailPage() {
                     </span>
                   )}
                 </div>
-                <span className={styles.sellerName}>
-                  {seller.name || "Unnamed user"}
-                </span>
+                <div className={styles.sellerInfo}>
+                  <span className={styles.sellerName}>
+                    {seller.name || "Unnamed user"}
+                  </span>
+                  {listing.sellerStats && (
+                    <span className={styles.sellerRating}>
+                      <RatingSummary summary={listing.sellerStats.asSeller} />
+                      {listing.sellerStats.soldCount > 0 && (
+                        <span className={styles.sellerSold}>
+                          · {listing.sellerStats.soldCount} sold
+                        </span>
+                      )}
+                    </span>
+                  )}
+                </div>
               </Link>
             ) : (
               <p className={styles.meta}>Unknown seller</p>

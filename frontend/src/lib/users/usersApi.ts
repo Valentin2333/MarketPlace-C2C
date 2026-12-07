@@ -1,4 +1,5 @@
 import { apiJson, apiFetch } from "../api/client";
+import type { UserRatingStats } from "../reviews/reviewsApi";
 
 export type PublicUser = {
   id: string;
@@ -30,6 +31,20 @@ export async function fetchPublicUser(id: string): Promise<PublicUser | null> {
   try {
     const response = await apiJson<{ user: UserApiResponse }>(`/users/${id}`);
     return mapUser(response.user);
+  } catch {
+    return null;
+  }
+}
+
+export async function fetchPublicProfile(
+  id: string,
+): Promise<{ user: PublicUser; stats: UserRatingStats } | null> {
+  try {
+    const response = await apiJson<{
+      user: UserApiResponse;
+      stats: UserRatingStats;
+    }>(`/users/${id}`);
+    return { user: mapUser(response.user), stats: response.stats };
   } catch {
     return null;
   }

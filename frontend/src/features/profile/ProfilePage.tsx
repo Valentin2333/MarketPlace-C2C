@@ -7,7 +7,7 @@ import { useAuth } from "../../lib/auth/useAuth";
 import { requestPasswordResetRequest } from "../../lib/auth/authApi";
 import Spinner from "../../components/Spinner/Spinner";
 import {
-  fetchPublicUser,
+  fetchPublicProfile,
   updateOwnProfile,
   deleteOwnAccount,
   updateUserRole,
@@ -18,6 +18,9 @@ import { useToast } from "../../components/Toast/useToast";
 import ConfirmModal from "../listings/ConfirmModal";
 import ReportUserModal from "./ReportUserModal";
 import { clearListingsCache } from "../listings/useListings";
+import type { UserRatingStats } from "../../lib/reviews/reviewsApi";
+import RatingSummary from "../../components/Reviews/RatingSummary";
+import UserReviews from "../../components/Reviews/UserReviews";
 import styles from "./ProfilePage.module.css";
 
 type Profile = {
@@ -47,6 +50,7 @@ export default function ProfilePage() {
   const [banning, setBanning] = useState(false);
 
   const [profile, setProfile] = useState<Profile | null>(null);
+  const [stats, setStats] = useState<UserRatingStats | null>(null);
   const [loading, setLoading] = useState(true);
   const [notFound, setNotFound] = useState(false);
 
@@ -86,16 +90,18 @@ export default function ProfilePage() {
       setServerError(null);
       setPwMsg(null);
 
-      const data = await fetchPublicUser(id);
+      const data = await fetchPublicProfile(id);
 
       if (!active) return;
 
       if (!data) {
         setNotFound(true);
         setProfile(null);
+        setStats(null);
       } else {
-        setProfile(data);
-        reset({ name: data.name ?? "", city: data.city ?? "" });
+        setProfile(data.user);
+        setStats(data.stats);
+        reset({ name: data.user.name ?? "", city: data.user.city ?? "" });
       }
       setLoading(false);
     };
@@ -340,6 +346,22 @@ export default function ProfilePage() {
               <p className={styles.city}>
                 {profile.city ? `📍 ${profile.city}` : "No location set"}
               </p>
+              {stats && (
+                <div className={styles.ratings}>
+                  <span className={styles.ratingItem}>
+                    <span className={styles.ratingLabel}>Seller</span>
+                    <RatingSummary summary={stats.asSeller} />
+                  </span>
+                  <span className={styles.ratingItem}>
+                    <span className={styles.ratingLabel}>Buyer</span>
+                    <RatingSummary summary={stats.asBuyer} />
+                  </span>
+                  <span className={styles.ratingItem}>
+                    <span className={styles.ratingLabel}>Sold</span>
+                    <span className={styles.soldCount}>{stats.soldCount}</span>
+                  </span>
+                </div>
+              )}
               {profile.role === "admin" && (
                 <span className={styles.badge}>Admin</span>
               )}
@@ -510,6 +532,13 @@ export default function ProfilePage() {
                   </div>
                 </>
               )}
+            </>
+          )}
+
+          {stats && (
+            <>
+              <div className={styles.divider} />
+              <UserReviews key={profile.id} userId={profile.id} stats={stats} />
             </>
           )}
         </div>

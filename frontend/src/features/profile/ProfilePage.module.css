@@ -134,6 +134,34 @@
   color: var(--color-text-muted);
 }
 
+/* Seller / buyer ratings and sold count under the name */
+.ratings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  margin-top: var(--space-2);
+}
+
+.ratingItem {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+
+.ratingLabel {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.soldCount {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--color-text);
+}
+
 .badge {
   display: inline-block;
   margin-top: var(--space-2);
@@ -317,6 +345,10 @@
 
   .infoValue {
     text-align: right;
+  }
+
+  .ratings {
+    justify-content: center;
   }
 }
 
