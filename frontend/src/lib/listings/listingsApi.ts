@@ -1,4 +1,5 @@
 import { apiJson, apiFetch } from "../api/client";
+import type { UserRatingStats } from "../reviews/reviewsApi";
 
 export type ListingImage = { id?: string; url: string; position: number };
 
@@ -23,6 +24,7 @@ export type ListingDetail = {
   categories: { name: string } | null;
   listing_images: ListingImage[];
   profiles: { id: string; name: string | null; avatar_url: string | null } | null;
+  sellerStats: UserRatingStats | null;
 };
 
 export type Category = { id: number; name: string; slug: string };
@@ -108,6 +110,7 @@ type ListingDetailApiResponse = {
     seller: { id: string; name: string | null; avatarUrl: string | null } | null;
     images: { id: string; url: string; position: number }[];
   };
+  sellerStats: UserRatingStats | null;
 };
 
 export async function fetchListing(id: string): Promise<ListingDetail> {
@@ -128,6 +131,7 @@ export async function fetchListing(id: string): Promise<ListingDetail> {
     profiles: l.seller
       ? { id: l.seller.id, name: l.seller.name, avatar_url: l.seller.avatarUrl }
       : null,
+    sellerStats: response.sellerStats ?? null,
   };
 }
 
