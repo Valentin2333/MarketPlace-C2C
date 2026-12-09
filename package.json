@@ -15,6 +15,7 @@
     "docs:pdf": "echo \"docs:pdf is not yet implemented\""
   },
   "devDependencies": {
+    "@biomejs/biome": "2.6.10",
     "turbo": "2.11.14"
   }
 }
