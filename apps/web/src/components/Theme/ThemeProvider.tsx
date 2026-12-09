@@ -26,9 +26,7 @@ export default function ThemeProvider({ children }: { children: ReactNode }) {
     document.documentElement.setAttribute("data-theme", theme);
     try {
       localStorage.setItem(THEME_STORAGE_KEY, theme);
-    } catch {
-      // Storage can be unavailable (e.g. private mode); the theme still applies.
-    }
+    } catch {}
   }, [theme]);
 
   const setTheme = useCallback((next: Theme) => setThemeState(next), []);

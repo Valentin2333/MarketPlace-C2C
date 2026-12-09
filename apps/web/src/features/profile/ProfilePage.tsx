@@ -154,9 +154,7 @@ export default function ProfilePage() {
       const updated = await updateOwnProfile({ avatarUrl: url });
 
       if (previousUrl) {
-        await deleteImages([previousUrl]).catch(() => {
-          // Best-effort cleanup of the old avatar.
-        });
+        await deleteImages([previousUrl]).catch(() => {});
       }
 
       setProfile((prev) =>

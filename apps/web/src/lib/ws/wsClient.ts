@@ -33,9 +33,7 @@ function openSocket(): void {
     try {
       const { event: name, payload } = JSON.parse(event.data);
       dispatch(name, payload);
-    } catch {
-      // Ignore messages that are not valid JSON events.
-    }
+    } catch {}
   };
 
   socket.onclose = () => {
@@ -55,9 +53,7 @@ function scheduleReconnect(): void {
     if (!active) return;
 
     if (getAccessToken()) {
-      await refreshAccessToken().catch(() => {
-        // Reconnect anyway if the refresh fails.
-      });
+      await refreshAccessToken().catch(() => {});
     }
     openSocket();
     reconnectDelay = Math.min(reconnectDelay * 2, MAX_RECONNECT_DELAY);

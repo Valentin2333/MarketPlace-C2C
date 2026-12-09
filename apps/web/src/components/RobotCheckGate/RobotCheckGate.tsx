@@ -65,7 +65,7 @@ export default function RobotCheckGate({ children }: { children: ReactNode }) {
       cancelled = true;
       if (widgetId && window.turnstile) window.turnstile.remove(widgetId);
     };
-  }, [theme, status === "passed"]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [theme, status === "passed"]);
 
   if (status === "passed") return <>{children}</>;
 

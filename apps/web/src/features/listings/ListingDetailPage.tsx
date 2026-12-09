@@ -86,9 +86,7 @@ export default function ListingDetailPage() {
     }
 
     if (urls.length > 0) {
-      await deleteImages(urls).catch(() => {
-        // Best-effort cleanup: the listing is already deleted.
-      });
+      await deleteImages(urls).catch(() => {});
     }
 
     setDeleting(false);
