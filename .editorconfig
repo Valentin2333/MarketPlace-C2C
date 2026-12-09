@@ -1,4 +1,3 @@
-# https://editorconfig.org — matches the Biome formatter settings in biome.json
 root = true
 
 [*]

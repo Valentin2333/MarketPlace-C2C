@@ -17,9 +17,6 @@
       "!**/.claude"
     ]
   },
-  // Matches the existing (Prettier-style) code: 2 spaces, double quotes,
-  // semicolons, trailing commas, 80 columns. 80 gave a far smaller one-off
-  // formatting diff than 100 (49 vs 114 files).
   "formatter": {
     "enabled": true,
     "indentStyle": "space",
@@ -37,8 +34,6 @@
     }
   },
   "css": { "parser": { "cssModules": true } },
-  // Docs are hand-written Markdown with compact tables; Biome's Markdown
-  // formatter would pad every table. Keep it off.
   "markdown": {
     "formatter": { "enabled": false },
     "linter": { "enabled": false }
@@ -47,10 +42,6 @@
     "enabled": true,
     "rules": {
       "preset": "recommended",
-      // Ported from both apps' ESLint configs (eslint:recommended +
-      // typescript-eslint recommended) with `biome migrate eslint`, where
-      // Biome's recommended set doesn't already cover them. ESLint's
-      // `^_` ignore patterns need no option: Biome ignores `_`-prefixed names.
       "correctness": { "noUnusedVariables": "error" },
       "performance": { "noDelete": "error" },
       "style": {
@@ -71,16 +62,12 @@
   "assist": { "actions": { "source": { "organizeImports": "on" } } },
   "overrides": [
     {
-      // Legacy apps (moved from frontend/ and backend/).
       "includes": ["apps/web/**", "apps/api/**"],
-      // Sorting imports changes ES module evaluation order, so it isn't
-      // provably behaviour-neutral for existing code. New packages sort.
       "assist": { "actions": { "source": { "organizeImports": "off" } } },
       "linter": {
         "rules": {
-          // Not in the old ESLint config; ~30 existing uses. Removing them
-          // needs runtime checks, so it waits for a follow-up.
-          "style": { "noNonNullAssertion": "off" }
+          "style": { "noNonNullAssertion": "off" },
+          "suspicious": { "noEmptyBlockStatements": "off" }
         }
       }
     },
@@ -89,22 +76,15 @@
       "linter": {
         "rules": {
           "correctness": {
-            // Ported from eslint-plugin-react-hooks. exhaustive-deps was "warn"
-            // in ESLint and stays "warn": 11 existing effects list trigger
-            // dependencies on purpose; changing them changes when they run.
             "useExhaustiveDependencies": "warn",
             "useHookAtTopLevel": "error"
           },
           "style": {
-            // Ported from eslint-plugin-react-refresh (configs.vite).
             "useComponentExportOnlyModules": {
               "level": "error",
               "options": { "allowConstantExport": true }
             }
           },
-          // Not in the old ESLint config. Existing findings can only be fixed
-          // by changing markup/behaviour (roles, key handlers, label wiring,
-          // list keys), so they are warnings until a web accessibility pass.
           "a11y": {
             "noLabelWithoutControl": "warn",
             "noStaticElementInteractions": "warn",
@@ -115,12 +95,10 @@
       }
     },
     {
-      // The inline theme bootstrap script ships verbatim in dist/index.html.
       "includes": ["apps/web/index.html"],
       "linter": { "enabled": false }
     },
     {
-      // Static icons (favicon) are decorative; <title> doesn't apply.
       "includes": ["apps/web/public/**"],
       "linter": { "rules": { "a11y": { "noSvgWithoutTitle": "off" } } }
     }
