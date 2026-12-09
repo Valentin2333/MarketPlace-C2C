@@ -98,6 +98,11 @@ Sources: the npm registry (`npm view <pkg> dist-tags/version/time`) and Expo SDK
 | TypeScript | **~6.0.3** | D10. The npm latest, 7.0.2, is rejected. |
 | @biomejs/biome | **2.6.10** | |
 | vitest | **5.1.2** | API, shared, api-client. The web stays on its current 4.x until a separate upgrade. |
+| tsx | **^4.23.5** (catalog; lockfile 4.23.5) | Runs every repository script and the API in dev. It was already an API devDependency and is now also a root devDependency. npm latest is 4.23.15. Checked 2026-12-09. |
+| @types/node | **24.19.4** (catalog) | Matches Node 24. Under TS 6, `types` defaults to `[]`, so the Node configs list `"node"` explicitly. Checked 2026-12-09. |
+| lefthook | **2.3.2** | Git hooks: pre-commit and commit-msg. Its own postinstall is denied in `allowBuilds`; the root `prepare` script installs the hooks instead. Checked 2026-12-09. |
+| @commitlint/cli / @commitlint/config-conventional | **21.3.0 / 21.3.0** | The commit-msg hook. Checked 2026-12-09. |
+| embedded-postgres | **16.16.0-beta.19** | The API's `test:local`, on PostgreSQL 16 like CI. Its platform packages are allowed in `allowBuilds`. npm latest is 19.0.0-beta.20 (PostgreSQL 19). Checked 2026-12-09. |
 | jest / jest-expo / @testing-library/react-native | **30.5.2 / ~58.0.16 / 14.1.1** | React Native components (D9). |
 | @playwright/test | **1.65.2** | End-to-end tests against the web preview, plus PDF printing. |
 | @mermaid-js/mermaid-cli | **12.2.0** | PDF diagrams. |
