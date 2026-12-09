@@ -1,0 +1,14 @@
+# Normalise line endings: LF in the repository and in every working tree,
+# regardless of core.autocrlf (Biome and the editors expect LF).
+* text=auto eol=lf
+
+# Binary assets: never touch their bytes.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.pdf binary
+*.woff binary
+*.woff2 binary
