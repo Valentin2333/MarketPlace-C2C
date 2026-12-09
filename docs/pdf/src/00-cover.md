@@ -24,7 +24,7 @@ summary: "This document explains the plan to bring the MarketPlace C2C second-ha
 
 ```mermaid
 flowchart TB
-    START["Who are you?"]
+    WHO["Who are you?"]
     BIZ["Client or investor"]
     PM["Product or design"]
     DEV["Developer"]
@@ -40,10 +40,10 @@ flowchart TB
     C7["7 Deployment procedure"]
     C8["8 Release and maintenance"]
     C5["5 iOS vs Android"]
-    START --> BIZ
-    START --> PM
-    START --> DEV
-    START --> OPS
+    WHO --> BIZ
+    WHO --> PM
+    WHO --> DEV
+    WHO --> OPS
     BIZ --> C1
     BIZ --> C10
     BIZ --> C11
