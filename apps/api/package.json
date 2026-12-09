@@ -7,11 +7,12 @@
     "dev": "tsx watch src/index.ts",
     "build": "tsc -b",
     "lint": "biome check .",
+    "typecheck": "tsc -p tsconfig.test.json",
     "start": "node dist/index.js",
     "migrate": "tsx src/migrate.ts",
     "migrate:test": "tsx scripts/migrateTest.ts",
     "get-gmail-token": "tsx scripts/getGmailRefreshToken.ts",
-    "test": "vitest run",
+    "test": "tsx scripts/test.ts",
     "test:watch": "vitest",
     "test:local": "tsx scripts/testLocal.ts"
   },

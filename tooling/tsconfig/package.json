@@ -7,5 +7,8 @@
     "base.json",
     "library.json",
     "node.json"
-  ]
+  ],
+  "scripts": {
+    "lint": "biome check ."
+  }
 }

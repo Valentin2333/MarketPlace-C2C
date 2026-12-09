@@ -1,15 +1,9 @@
-import { spawn } from "node:child_process";
-import { readFileSync } from "node:fs";
 import { mkdtemp, rm } from "node:fs/promises";
-import { createRequire } from "node:module";
 import net from "node:net";
 import os from "node:os";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
 import EmbeddedPostgres from "embedded-postgres";
-
-const apiDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const require = createRequire(path.join(apiDir, "package.json"));
+import { binPath, runNode } from "./nodeBin.js";
 
 const DB_NAME = "marketplace_test";
 const DB_USER = "postgres";
@@ -47,32 +41,13 @@ function freePort(): Promise<number> {
   });
 }
 
-function binPath(pkg: string, bin: string): string {
-  const manifestPath = require.resolve(`${pkg}/package.json`);
-  const manifest = JSON.parse(readFileSync(manifestPath, "utf8")) as {
-    bin?: string | Record<string, string>;
-  };
-  const rel =
-    typeof manifest.bin === "string" ? manifest.bin : manifest.bin?.[bin];
-  if (!rel) throw new Error(`${pkg} has no "${bin}" bin`);
-  return path.join(path.dirname(manifestPath), rel);
-}
-
-function run(
+async function run(
   label: string,
   args: string[],
   env: NodeJS.ProcessEnv,
 ): Promise<number> {
-  return new Promise((resolve, reject) => {
-    console.log(`\n[test:local] ${label}`);
-    const child = spawn(process.execPath, args, {
-      cwd: apiDir,
-      env,
-      stdio: "inherit",
-    });
-    child.on("error", reject);
-    child.on("exit", (code, signal) => resolve(signal ? 1 : (code ?? 1)));
-  });
+  console.log(`\n[test:local] ${label}`);
+  return runNode(args, env);
 }
 
 async function main(): Promise<number> {
