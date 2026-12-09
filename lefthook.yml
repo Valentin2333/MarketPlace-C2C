@@ -1,0 +1,14 @@
+pre-commit:
+  parallel: true
+  jobs:
+    - name: biome
+      run: pnpm exec biome check --staged --no-errors-on-unmatched --files-ignore-unknown=true
+    - name: no-comments
+      run: pnpm run --silent lint:comments
+    - name: typecheck
+      run: pnpm exec turbo run typecheck --filter=...[HEAD] --output-logs=errors-only
+
+commit-msg:
+  jobs:
+    - name: commitlint
+      run: pnpm exec commitlint --edit {1}

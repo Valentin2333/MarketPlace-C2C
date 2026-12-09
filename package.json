@@ -13,10 +13,14 @@
     "test": "turbo run test",
     "build": "turbo run build",
     "check": "pnpm run lint && turbo run typecheck test build",
-    "docs:pdf": "echo \"docs:pdf is not yet implemented\""
+    "docs:pdf": "echo \"docs:pdf is not yet implemented\"",
+    "prepare": "tsx tooling/scripts/install-git-hooks.ts"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.10",
+    "@commitlint/cli": "21.3.0",
+    "@commitlint/config-conventional": "21.3.0",
+    "lefthook": "2.3.2",
     "tsx": "catalog:",
     "turbo": "2.11.14",
     "typescript": "catalog:"
