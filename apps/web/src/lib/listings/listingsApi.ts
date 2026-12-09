@@ -138,9 +138,7 @@ export async function fetchCategories(): Promise<Category[]> {
   return response.categories;
 }
 
-export async function fetchPublicUser(
-  id: string,
-): Promise<{
+export async function fetchPublicUser(id: string): Promise<{
   id: string;
   name: string | null;
   avatarUrl: string | null;
