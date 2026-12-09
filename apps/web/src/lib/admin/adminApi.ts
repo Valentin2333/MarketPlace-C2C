@@ -83,9 +83,7 @@ export async function fetchListingReportDetail(
   return apiJson<ListingReportDetail>(`/admin/reports/${listingId}`);
 }
 
-export async function markListingReportsSeen(
-  listingId: string,
-): Promise<void> {
+export async function markListingReportsSeen(listingId: string): Promise<void> {
   await apiFetch(`/admin/reports/${listingId}/seen`, { method: "PATCH" });
 }
 
@@ -103,9 +101,7 @@ export type GroupedUserReport = {
   lastReportedAt: string | null;
 };
 
-export async function fetchGroupedUserReports(): Promise<
-  GroupedUserReport[]
-> {
+export async function fetchGroupedUserReports(): Promise<GroupedUserReport[]> {
   const response = await apiJson<{ reports: GroupedUserReport[] }>(
     "/admin/user-reports",
   );

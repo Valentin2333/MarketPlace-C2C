@@ -119,8 +119,8 @@ export default function Login() {
           >
             {state?.justRegistered && !serverError && !needsVerification && (
               <div className={styles.infoBanner}>
-                Account created! Check your email to verify your address
-                before signing in.
+                Account created! Check your email to verify your address before
+                signing in.
               </div>
             )}
 

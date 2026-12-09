@@ -20,7 +20,11 @@ export type ListingDetail = {
   categoryId: number | null;
   categories: { name: string } | null;
   listing_images: ListingImage[];
-  profiles: { id: string; name: string | null; avatar_url: string | null } | null;
+  profiles: {
+    id: string;
+    name: string | null;
+    avatar_url: string | null;
+  } | null;
 };
 
 export type Category = { id: number; name: string; slug: string };
@@ -100,7 +104,11 @@ type ListingDetailApiResponse = {
     created_at: string;
     categoryId: number | null;
     category: { name: string } | null;
-    seller: { id: string; name: string | null; avatarUrl: string | null } | null;
+    seller: {
+      id: string;
+      name: string | null;
+      avatarUrl: string | null;
+    } | null;
     images: { id: string; url: string; position: number }[];
   };
 };
@@ -132,7 +140,11 @@ export async function fetchCategories(): Promise<Category[]> {
 
 export async function fetchPublicUser(
   id: string,
-): Promise<{ id: string; name: string | null; avatarUrl: string | null } | null> {
+): Promise<{
+  id: string;
+  name: string | null;
+  avatarUrl: string | null;
+} | null> {
   try {
     const response = await apiJson<{
       user: { id: string; name: string | null; avatarUrl: string | null };

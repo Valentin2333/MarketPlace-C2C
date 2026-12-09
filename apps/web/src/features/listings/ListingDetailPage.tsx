@@ -79,7 +79,9 @@ export default function ListingDetailPage() {
     } catch (err) {
       setDeleting(false);
       setConfirmOpen(false);
-      toast.error(err instanceof Error ? err.message : "Could not delete listing.");
+      toast.error(
+        err instanceof Error ? err.message : "Could not delete listing.",
+      );
       return;
     }
 

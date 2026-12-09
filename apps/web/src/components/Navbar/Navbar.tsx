@@ -7,7 +7,7 @@ import { useUnread } from "../Messages/useUnread";
 import { useReports } from "../Reports/useReports";
 import { useUserReports } from "../UserReports/useUserReports";
 
-import BrandMark from '../BrandMark/BrandMark'
+import BrandMark from "../BrandMark/BrandMark";
 import ThemeToggle from "../Theme/ThemeToggle";
 import styles from "./Navbar.module.css";
 

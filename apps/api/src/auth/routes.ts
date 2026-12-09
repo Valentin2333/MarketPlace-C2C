@@ -81,40 +81,45 @@ async function sendVerificationEmail(user: User): Promise<void> {
   });
 }
 
-router.post("/register", registerLimiter, requireTurnstile, async (req, res) => {
-  const { email, password, name } = req.body ?? {};
+router.post(
+  "/register",
+  registerLimiter,
+  requireTurnstile,
+  async (req, res) => {
+    const { email, password, name } = req.body ?? {};
 
-  if (typeof email !== "string" || !isValidEmail(email)) {
-    res.status(400).json({ error: "A valid email is required" });
-    return;
-  }
-  if (typeof password !== "string" || password.length < 8) {
-    res.status(400).json({ error: "Password must be at least 8 characters" });
-    return;
-  }
-  if (name !== undefined && typeof name !== "string") {
-    res.status(400).json({ error: "Name must be a string" });
-    return;
-  }
+    if (typeof email !== "string" || !isValidEmail(email)) {
+      res.status(400).json({ error: "A valid email is required" });
+      return;
+    }
+    if (typeof password !== "string" || password.length < 8) {
+      res.status(400).json({ error: "Password must be at least 8 characters" });
+      return;
+    }
+    if (name !== undefined && typeof name !== "string") {
+      res.status(400).json({ error: "Name must be a string" });
+      return;
+    }
 
-  const normalizedEmail = email.trim().toLowerCase();
-  const existing = await findUserByEmail(normalizedEmail);
-  if (existing) {
-    res.status(409).json({ error: "Email is already registered" });
-    return;
-  }
+    const normalizedEmail = email.trim().toLowerCase();
+    const existing = await findUserByEmail(normalizedEmail);
+    if (existing) {
+      res.status(409).json({ error: "Email is already registered" });
+      return;
+    }
 
-  const passwordHash = await hashPassword(password);
-  const user = await createUser({
-    email: normalizedEmail,
-    passwordHash,
-    name: name?.trim() || undefined,
-  });
+    const passwordHash = await hashPassword(password);
+    const user = await createUser({
+      email: normalizedEmail,
+      passwordHash,
+      name: name?.trim() || undefined,
+    });
 
-  await sendVerificationEmail(user);
+    await sendVerificationEmail(user);
 
-  res.status(201).json({ user: toPublicUser(user) });
-});
+    res.status(201).json({ user: toPublicUser(user) });
+  },
+);
 
 router.post("/login", loginLimiter, requireTurnstile, async (req, res) => {
   const { email, password } = req.body ?? {};
@@ -236,31 +241,27 @@ router.get("/me", requireAuth, async (req: AuthenticatedRequest, res) => {
   res.json({ user: toPublicUser(user) });
 });
 
-router.post(
-  "/password-reset/request",
-  emailActionLimiter,
-  async (req, res) => {
-    const { email } = req.body ?? {};
+router.post("/password-reset/request", emailActionLimiter, async (req, res) => {
+  const { email } = req.body ?? {};
 
-    if (typeof email !== "string" || !isValidEmail(email)) {
-      res.status(400).json({ error: "A valid email is required" });
-      return;
-    }
+  if (typeof email !== "string" || !isValidEmail(email)) {
+    res.status(400).json({ error: "A valid email is required" });
+    return;
+  }
 
-    const user = await findUserByEmail(email.trim().toLowerCase());
-    if (user) {
-      const token = await issuePasswordResetToken(user.id);
-      const resetUrl = `${process.env.FRONTEND_ORIGIN}/reset-password?token=${token}`;
-      await sendEmail({
-        to: user.email,
-        subject: "Reset your MarketPlace C2C password",
-        html: passwordResetEmailHtml(resetUrl),
-      });
-    }
+  const user = await findUserByEmail(email.trim().toLowerCase());
+  if (user) {
+    const token = await issuePasswordResetToken(user.id);
+    const resetUrl = `${process.env.FRONTEND_ORIGIN}/reset-password?token=${token}`;
+    await sendEmail({
+      to: user.email,
+      subject: "Reset your MarketPlace C2C password",
+      html: passwordResetEmailHtml(resetUrl),
+    });
+  }
 
-    res.status(204).send();
-  },
-);
+  res.status(204).send();
+});
 
 router.post("/password-reset/confirm", async (req, res) => {
   const { token, password } = req.body ?? {};
@@ -315,24 +316,20 @@ router.post("/verify-email/confirm", async (req, res) => {
   res.json({ user: toPublicUser(user), ...tokens });
 });
 
-router.post(
-  "/verify-email/resend",
-  emailActionLimiter,
-  async (req, res) => {
-    const { email } = req.body ?? {};
+router.post("/verify-email/resend", emailActionLimiter, async (req, res) => {
+  const { email } = req.body ?? {};
 
-    if (typeof email !== "string" || !isValidEmail(email)) {
-      res.status(400).json({ error: "A valid email is required" });
-      return;
-    }
+  if (typeof email !== "string" || !isValidEmail(email)) {
+    res.status(400).json({ error: "A valid email is required" });
+    return;
+  }
 
-    const user = await findUserByEmail(email.trim().toLowerCase());
-    if (user && !user.email_verified) {
-      await sendVerificationEmail(user);
-    }
+  const user = await findUserByEmail(email.trim().toLowerCase());
+  if (user && !user.email_verified) {
+    await sendVerificationEmail(user);
+  }
 
-    res.status(204).send();
-  },
-);
+  res.status(204).send();
+});
 
 export default router;

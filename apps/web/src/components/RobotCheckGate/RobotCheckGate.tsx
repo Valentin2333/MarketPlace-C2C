@@ -78,9 +78,7 @@ export default function RobotCheckGate({ children }: { children: ReactNode }) {
           on its own.
         </p>
         <div ref={containerRef} className={styles.widget} />
-        {status === "verifying" && (
-          <p className={styles.status}>Verifying…</p>
-        )}
+        {status === "verifying" && <p className={styles.status}>Verifying…</p>}
         {status === "error" && (
           <p className={styles.error}>
             Verification failed. Please refresh the page and try again.

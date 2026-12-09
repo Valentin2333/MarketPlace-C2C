@@ -65,8 +65,8 @@ export default function ResetPassword() {
           ) : !token ? (
             <div className={styles.sentBox}>
               <p className={styles.sentText}>
-                This reset link is invalid or has expired. Request a new one
-                to continue.
+                This reset link is invalid or has expired. Request a new one to
+                continue.
               </p>
               <Link to="/forgot-password" className={styles.inlineBtn}>
                 Request a new link

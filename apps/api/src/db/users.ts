@@ -22,10 +22,9 @@ export async function findUserByEmail(email: string): Promise<User | null> {
 }
 
 export async function findUserById(id: string): Promise<User | null> {
-  const result = await pool.query<User>(
-    "SELECT * FROM users WHERE id = $1",
-    [id],
-  );
+  const result = await pool.query<User>("SELECT * FROM users WHERE id = $1", [
+    id,
+  ]);
   return result.rows[0] ?? null;
 }
 

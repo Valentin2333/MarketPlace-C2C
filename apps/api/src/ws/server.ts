@@ -65,8 +65,7 @@ export function initWebSocketServer(httpServer: Server): void {
         const payload = verifyAuthToken(token);
         userId = payload.sub;
         role = payload.role;
-      } catch {
-      }
+      } catch {}
     }
 
     wss.handleUpgrade(req, socket, head, (ws) => {

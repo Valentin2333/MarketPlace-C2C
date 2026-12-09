@@ -1,7 +1,11 @@
 import { describe, it, expect, beforeEach } from "vitest";
 import request from "supertest";
 import app from "../src/app.js";
-import { resetDatabase, registerTestUser, ensureTestCategory } from "./helpers.js";
+import {
+  resetDatabase,
+  registerTestUser,
+  ensureTestCategory,
+} from "./helpers.js";
 
 describe("Listings", () => {
   let categoryId: number;
@@ -30,15 +34,13 @@ describe("Listings", () => {
   });
 
   it("rejects creating a listing without auth", async () => {
-    const response = await request(app)
-      .post("/listings")
-      .send({
-        title: "x",
-        description: "x",
-        price: 1,
-        city: "Sofia",
-        categoryId,
-      });
+    const response = await request(app).post("/listings").send({
+      title: "x",
+      description: "x",
+      price: 1,
+      city: "Sofia",
+      categoryId,
+    });
 
     expect(response.status).toBe(401);
   });

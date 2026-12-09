@@ -73,9 +73,7 @@ export default function FavoritesProvider({
           }
         } catch (err) {
           setFavoriteIds((prev) =>
-            wasFav
-              ? [listingId, ...prev]
-              : prev.filter((x) => x !== listingId),
+            wasFav ? [listingId, ...prev] : prev.filter((x) => x !== listingId),
           );
           throw err;
         }

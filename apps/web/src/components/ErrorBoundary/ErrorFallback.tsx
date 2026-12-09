@@ -15,8 +15,8 @@ export default function ErrorFallback({
         <div className={styles.icon}>⚠️</div>
         <h1 className={styles.title}>Something went wrong</h1>
         <p className={styles.text}>
-          This part of MarketPlace hit an unexpected error. You can try
-          again, or head back to the listings.
+          This part of MarketPlace hit an unexpected error. You can try again,
+          or head back to the listings.
         </p>
         <div className={styles.actions}>
           <button type="button" className={styles.retry} onClick={onRetry}>

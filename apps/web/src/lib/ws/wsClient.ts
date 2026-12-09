@@ -1,10 +1,7 @@
 import { getAccessToken } from "../auth/tokenStorage";
 import { refreshAccessToken } from "../api/client";
 
-const WS_URL = (import.meta.env.VITE_API_URL as string).replace(
-  /^http/,
-  "ws",
-);
+const WS_URL = (import.meta.env.VITE_API_URL as string).replace(/^http/, "ws");
 
 type Listener = (payload: unknown) => void;
 
@@ -34,8 +31,7 @@ function openSocket(): void {
     try {
       const { event: name, payload } = JSON.parse(event.data);
       dispatch(name, payload);
-    } catch {
-    }
+    } catch {}
   };
 
   socket.onclose = () => {

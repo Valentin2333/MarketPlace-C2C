@@ -32,47 +32,53 @@ export default function App() {
     <BrowserRouter>
       <UnreadProvider>
         <ReportsProvider>
-        <UserReportsProvider>
-        <BanGate>
-        <ScrollToTop />
-        <Navbar />
-      <RouteErrorBoundary>
-      <Routes>
-        <Route path="/listings" element={<ListingsPage />} />
-        <Route path="/listings/:id" element={<ListingDetailPage />} />
-        <Route path="/register" element={<Register />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/forgot-password" element={<ForgotPassword />} />
-        <Route path="/reset-password" element={<ResetPassword />} />
-        <Route path="/verify-email" element={<VerifyEmail />} />
-        <Route path="/profile/:id" element={<ProfilePage />} />
-        <Route path="/profile/:id/listings" element={<UserListingsPage />} />
-        <Route path="/faq" element={<FaqPage />} />
-        <Route path="/terms" element={<TermsPage />} />
-        <Route path="/privacy" element={<PrivacyPage />} />
-        <Route path="/favorites" element={<FavoritesPage />} />
-        <Route path="/admin" element={<AdminPanel />} />
-        <Route
-          path="/admin/reports/:listingId"
-          element={<ReportDetailsPage />}
-        />
-        <Route
-          path="/admin/user-reports/:userId"
-          element={<UserReportDetailsPage />}
-        />
-        <Route path="/messages" element={<MessagesPage />} />
-        <Route
-          path="/messages/:listingId/:otherId"
-          element={<ChatThreadPage />}
-        />
+          <UserReportsProvider>
+            <BanGate>
+              <ScrollToTop />
+              <Navbar />
+              <RouteErrorBoundary>
+                <Routes>
+                  <Route path="/listings" element={<ListingsPage />} />
+                  <Route path="/listings/:id" element={<ListingDetailPage />} />
+                  <Route path="/register" element={<Register />} />
+                  <Route path="/login" element={<Login />} />
+                  <Route path="/forgot-password" element={<ForgotPassword />} />
+                  <Route path="/reset-password" element={<ResetPassword />} />
+                  <Route path="/verify-email" element={<VerifyEmail />} />
+                  <Route path="/profile/:id" element={<ProfilePage />} />
+                  <Route
+                    path="/profile/:id/listings"
+                    element={<UserListingsPage />}
+                  />
+                  <Route path="/faq" element={<FaqPage />} />
+                  <Route path="/terms" element={<TermsPage />} />
+                  <Route path="/privacy" element={<PrivacyPage />} />
+                  <Route path="/favorites" element={<FavoritesPage />} />
+                  <Route path="/admin" element={<AdminPanel />} />
+                  <Route
+                    path="/admin/reports/:listingId"
+                    element={<ReportDetailsPage />}
+                  />
+                  <Route
+                    path="/admin/user-reports/:userId"
+                    element={<UserReportDetailsPage />}
+                  />
+                  <Route path="/messages" element={<MessagesPage />} />
+                  <Route
+                    path="/messages/:listingId/:otherId"
+                    element={<ChatThreadPage />}
+                  />
 
-        <Route path="/" element={<Navigate to="/listings" replace />} />
-        <Route path="*" element={<NotFoundPage />} />
-      </Routes>
-      </RouteErrorBoundary>
-      <Footer />
-        </BanGate>
-        </UserReportsProvider>
+                  <Route
+                    path="/"
+                    element={<Navigate to="/listings" replace />}
+                  />
+                  <Route path="*" element={<NotFoundPage />} />
+                </Routes>
+              </RouteErrorBoundary>
+              <Footer />
+            </BanGate>
+          </UserReportsProvider>
         </ReportsProvider>
       </UnreadProvider>
     </BrowserRouter>

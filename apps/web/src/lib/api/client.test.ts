@@ -197,8 +197,6 @@ describe("apiJson", () => {
       new Response("not json", { status: 500 }),
     );
 
-    await expect(apiJson("/listings")).rejects.toThrow(
-      "Something went wrong",
-    );
+    await expect(apiJson("/listings")).rejects.toThrow("Something went wrong");
   });
 });

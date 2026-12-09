@@ -89,7 +89,9 @@ export default function AdminPanel() {
     } catch (err) {
       setDeletingReports(false);
       setConfirmListingId(null);
-      toast.error(err instanceof Error ? err.message : "Could not delete reports.");
+      toast.error(
+        err instanceof Error ? err.message : "Could not delete reports.",
+      );
       return;
     }
 
@@ -109,7 +111,9 @@ export default function AdminPanel() {
     } catch (err) {
       setDeletingUserReports(false);
       setConfirmReportedUserId(null);
-      toast.error(err instanceof Error ? err.message : "Could not delete reports.");
+      toast.error(
+        err instanceof Error ? err.message : "Could not delete reports.",
+      );
       return;
     }
 

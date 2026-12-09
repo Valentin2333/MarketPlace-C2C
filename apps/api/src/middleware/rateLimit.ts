@@ -18,7 +18,8 @@ export const registerLimiter = rateLimit({
   legacyHeaders: false,
   skip: skipInTests,
   message: {
-    error: "Too many accounts created from this network. Please try again later.",
+    error:
+      "Too many accounts created from this network. Please try again later.",
   },
 });
 

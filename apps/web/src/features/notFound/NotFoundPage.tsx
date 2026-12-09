@@ -9,8 +9,8 @@ export default function NotFoundPage() {
         <div className={styles.icon}>🧭</div>
         <h1 className={styles.title}>Page not found</h1>
         <p className={styles.text}>
-          There's nothing at this address. It might have been moved, deleted,
-          or never existed.
+          There's nothing at this address. It might have been moved, deleted, or
+          never existed.
         </p>
         <div className={styles.actions}>
           <Link to="/listings" className={styles.primary}>

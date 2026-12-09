@@ -93,7 +93,5 @@ export async function registerTestUser(
 }
 
 export async function makeAdmin(userId: string): Promise<void> {
-  await pool.query("UPDATE users SET role = 'admin' WHERE id = $1", [
-    userId,
-  ]);
+  await pool.query("UPDATE users SET role = 'admin' WHERE id = $1", [userId]);
 }

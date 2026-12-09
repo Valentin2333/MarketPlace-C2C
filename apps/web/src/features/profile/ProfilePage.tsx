@@ -217,8 +217,7 @@ export default function ProfilePage() {
     navigate("/");
   };
 
-  const canBan =
-    isAdmin && !isOwner && !!profile && profile.role !== "admin";
+  const canBan = isAdmin && !isOwner && !!profile && profile.role !== "admin";
 
   const toggleBan = async () => {
     if (!canBan || !id || !profile) return;

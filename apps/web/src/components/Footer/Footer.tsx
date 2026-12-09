@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import BrandMark from '../BrandMark/BrandMark'
+import BrandMark from "../BrandMark/BrandMark";
 import styles from "./Footer.module.css";
 
 export default function Footer() {

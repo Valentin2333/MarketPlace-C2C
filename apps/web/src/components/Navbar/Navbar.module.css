@@ -42,7 +42,11 @@
 .logoIcon {
   width: 30px;
   height: 30px;
-  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-2));
+  background: linear-gradient(
+    135deg,
+    var(--color-primary),
+    var(--color-primary-2)
+  );
   border-radius: var(--radius-md);
   display: grid;
   place-items: center;
@@ -133,7 +137,11 @@
   font-size: var(--text-sm);
   font-weight: 600;
   color: var(--color-on-primary);
-  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-2));
+  background: linear-gradient(
+    135deg,
+    var(--color-primary),
+    var(--color-primary-2)
+  );
   border-radius: var(--radius-md);
   box-shadow: var(--glow-sm);
   letter-spacing: 0.01em;
@@ -256,7 +264,11 @@
   font-size: var(--text-base);
   font-weight: 600;
   color: var(--color-on-primary);
-  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-2));
+  background: linear-gradient(
+    135deg,
+    var(--color-primary),
+    var(--color-primary-2)
+  );
   border-radius: var(--radius-md);
   text-align: center;
   box-shadow: var(--glow-sm);
@@ -333,7 +345,11 @@
 
 .createBtn:hover {
   color: var(--color-on-primary);
-  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-2));
+  background: linear-gradient(
+    135deg,
+    var(--color-primary),
+    var(--color-primary-2)
+  );
   border-color: transparent;
   box-shadow: var(--glow-sm);
   transform: translateY(-1px);

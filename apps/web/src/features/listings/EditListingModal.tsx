@@ -110,8 +110,9 @@ export default function EditListingModal({
       }
 
       const existing: ExistingImage[] = (listing?.listing_images ?? [])
-        .filter((img): img is { id: string; url: string; position: number } =>
-          typeof img.id === "string",
+        .filter(
+          (img): img is { id: string; url: string; position: number } =>
+            typeof img.id === "string",
         )
         .map((r) => ({
           key: `e-${r.id}`,

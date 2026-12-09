@@ -96,7 +96,11 @@ export default function ChatThreadPage() {
       setMessages(msgs);
       setOther(
         profile
-          ? { id: profile.id, name: profile.name, avatar_url: profile.avatar_url }
+          ? {
+              id: profile.id,
+              name: profile.name,
+              avatar_url: profile.avatar_url,
+            }
           : null,
       );
       setListing(
@@ -199,7 +203,9 @@ export default function ChatThreadPage() {
     } catch (err) {
       setDeletingChat(false);
       setDeleteOpen(false);
-      toast.error(err instanceof Error ? err.message : "Could not delete chat.");
+      toast.error(
+        err instanceof Error ? err.message : "Could not delete chat.",
+      );
       return;
     }
 

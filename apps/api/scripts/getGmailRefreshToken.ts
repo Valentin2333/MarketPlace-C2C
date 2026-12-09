@@ -40,12 +40,16 @@ const server = createServer((req, res) => {
   }
 
   res.writeHead(200, { "Content-Type": "text/html" });
-  res.end("<h2>Done — you can close this tab and go back to your terminal.</h2>");
+  res.end(
+    "<h2>Done — you can close this tab and go back to your terminal.</h2>",
+  );
 
   oauth2Client
     .getToken(code)
     .then(({ tokens }) => {
-      console.log("\nSave this as GMAIL_REFRESH_TOKEN in your .env and on Render:\n");
+      console.log(
+        "\nSave this as GMAIL_REFRESH_TOKEN in your .env and on Render:\n",
+      );
       console.log(tokens.refresh_token);
       console.log("");
       server.close();

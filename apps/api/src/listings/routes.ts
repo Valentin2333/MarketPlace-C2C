@@ -76,15 +76,13 @@ router.get("/:id", async (req, res) => {
   res.json({ listing });
 });
 
-function validateListingBody(body: unknown):
-  | {
-      title: string;
-      description: string;
-      price: number;
-      city: string;
-      categoryId: number;
-    }
-  | null {
+function validateListingBody(body: unknown): {
+  title: string;
+  description: string;
+  price: number;
+  city: string;
+  categoryId: number;
+} | null {
   if (typeof body !== "object" || body === null) return null;
   const b = body as Record<string, unknown>;
 
@@ -210,7 +208,10 @@ router.post(
       return;
     }
 
-    broadcastToAdmins("report:new", { kind: "listing", listingId: paramId(req) });
+    broadcastToAdmins("report:new", {
+      kind: "listing",
+      listingId: paramId(req),
+    });
 
     res.status(201).send();
   },
