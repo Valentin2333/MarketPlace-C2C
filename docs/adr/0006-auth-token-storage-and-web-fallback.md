@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | **Native part: Accepted.** **Web-preview part: Proposed — pending owner approval** |
+| Status | **Accepted** (owner approved MIGRATION_PLAN D1–D14 on 2026-12-09) |
 | Date | 2026-12-09 |
 | Deciders | Tech lead (native); tech lead + product owner (web) |
 | Related | [auth.md](../architecture/auth.md), [security.md](../architecture/security.md), [backend-changes.md](../architecture/backend-changes.md) R-03 |

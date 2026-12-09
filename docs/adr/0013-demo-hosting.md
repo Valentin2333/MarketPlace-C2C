@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | **Proposed — pending owner approval** |
+| Status | **Accepted** (owner approved MIGRATION_PLAN D1–D14 on 2026-12-09) |
 | Date | 2026-12-09 |
 | Deciders | Tech lead + product owner |
 | Related | [environments.md](../architecture/environments.md), [c4.md](../architecture/c4.md), [backend-changes.md](../architecture/backend-changes.md) BC-01, BC-08, BC-16, BC-18 |

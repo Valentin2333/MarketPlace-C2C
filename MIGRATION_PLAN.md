@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| **Status** | Phase 0 complete. **Waiting for owner approval before any app code.** |
-| **Branch** | `feat/react-native-ios` (local only, not pushed) |
+| **Status** | **Approved 2026-12-09 (D1–D14 as recommended).** Phase 1 in progress: 1a (monorepo, tooling, CI, standards) done; 1b (shared packages, api-client, Expo skeleton) next. |
+| **Branch** | `feat/react-native-ios` |
 | **Date** | 2026-12-09 |
 | **Plan owner** | Tech lead (Claude). Decisions marked *Proposed* need your sign-off. |
 
@@ -373,8 +373,8 @@ gantt
 
 | ID | Task | Owner | Depends on | Isolation | Status |
 |---|---|---|---|---|---|
-| T0 | Discovery, research, product docs, architecture docs, this plan | Lead + 7 agents | – | read-only / docs | ✅ done (awaiting approval) |
-| T1 | Foundation: monorepo, move apps, Biome, TypeScript 6, CI, standards, `packages/shared`, `packages/api-client` core (token provider, single-flight refresh), Expo skeleton (`app.config.ts`, EAS profiles, versioning, runtime policy) | Lead | M0 | branch | ⏳ |
+| T0 | Discovery, research, product docs, architecture docs, this plan | Lead + 7 agents | – | read-only / docs | ✅ done, approved 2026-12-09 |
+| T1 | Foundation: monorepo, move apps, Biome, TypeScript 6, CI, standards, `packages/shared`, `packages/api-client` core (token provider, single-flight refresh), Expo skeleton (`app.config.ts`, EAS profiles, versioning, runtime policy) | Lead + foundation agents | M0 | branch | 🟡 1a done (pnpm/Turbo monorepo, TS 6.0, Biome, no-comments check, embedded Postgres tests, CI, standards, runbook); 1b in progress |
 | T2 | Backend agent: B1–B18 with tests (vitest + supertest) | Backend agent | T1 | worktree; owns `apps/api` | ⏳ |
 | T3 | Design-system agent: tokens, theme, core components, states (goes first among the UI agents) | Design-system agent | T1 | worktree; owns `apps/mobile/src/ui`, `src/theme` | ⏳ |
 | T4a | Feature agent: Session and account (restore, suspended, update gate, login, register, verify, reset, Google, Apple flag, Turnstile WebView, profile, settings, delete, info pages) | Feature agent A | T1, T3 (core), T2 (B3, B8, B17) | worktree; owns `src/features/{session,auth,profile,info}` and their `app/` routes | ⏳ |
@@ -383,7 +383,7 @@ gantt
 | T4d | Feature agent: Inbox, chat thread, realtime cache integration, unread badge, polling fallback | Feature agent D | T1, T3, T2 (B2, B18) | worktree; owns `src/features/messages` and its `app/` routes (the WebSocket client itself lives in `packages/api-client`, owned by T1) | ⏳ |
 | T4e | Feature agent: Report (listing, user, message), block/unblock and Blocked users, admin moderation | Feature agent E | T1, T3, T2 (B14, B15) | worktree; owns `src/features/moderation` and its `app/` routes | ⏳ |
 | T5 | QA agent: test strategy; unit tests (shared, api-client), component tests, Playwright end-to-end tests per journey; Maestro flows (written, run later) | QA agent | T1 (strategy now); T4* (tests) | worktree; owns `e2e/`, `**/__tests__` | ⏳ |
-| T6 | Docs agent: PDF source (Markdown + Mermaid), TypeScript build pipeline (`pnpm docs:pdf`), store and maintenance chapters with cited sources | Docs agent | T1 | worktree; owns `docs/pdf/` | ⏳ |
+| T6 | Docs agent: PDF source (Markdown + Mermaid), TypeScript build pipeline (`pnpm docs:pdf`), store and maintenance chapters with cited sources | Docs agent | T1 | worktree; owns `docs/pdf/` | 🟡 chapter sources done (14 files, 50 diagrams, 165 sources); TypeScript build pipeline pending |
 | T7 | Demo deployment: Render API, Neon database, R2 bucket, seed, Vercel preview with iPhone frame | Lead + you (accounts) | T2, T4*, §12 | branch | ⏳ |
 | T8 | Hardening: offline, performance budgets, security checklist, accessibility audit | Lead + reviewer agent | T7 | – | ⏳ |
 | T9 | Design review: screenshots of every screen in light and dark, critique against the HIG, fixes | Fresh reviewer agent → feature agents | T7 | – | ⏳ |

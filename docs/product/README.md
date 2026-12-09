@@ -1,5 +1,8 @@
 # Product docs: MarketPlace iOS (Expo SDK 58, Expo Router)
 
+> **Status update (2026-12-09):** the owner approved every decision in `MIGRATION_PLAN.md` (D1–D14) as recommended. Items marked **Proposed** in this folder are now **approved scope**, unless they are also marked **Roadmap** or **Deferred**. Migrations still need the owner to review the SQL before they run on any shared or demo database.
+
+
 > **Planning only, as of 2026-12-09.**
 > - **Inputs:** `docs/discovery/frontend.md`, `docs/discovery/backend.md`, `docs/discovery/data-and-tooling.md`, `docs/research/apple-policy-and-hig.md`.
 > - **Decisions followed:** the tech lead's decisions 1–9 plus the scope update (compliance items 1–8).

@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | **Proposed — pending owner approval** |
+| Status | **Accepted** (owner approved MIGRATION_PLAN D1–D14 on 2026-12-09) |
 | Date | 2026-12-09 |
 | Deciders | Tech lead + product owner |
 | Related | [auth.md](../architecture/auth.md), [backend-changes.md](../architecture/backend-changes.md) BC-25, [0006](0006-auth-token-storage-and-web-fallback.md) |

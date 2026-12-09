@@ -1,5 +1,8 @@
 # Architecture: MarketPlace iOS (Expo) rebuild
 
+> **Status update (2026-12-09):** the owner approved every decision in `MIGRATION_PLAN.md` (D1–D14) as recommended. Items marked **Proposed** in this folder are now **approved scope**, unless they are also marked **Roadmap** or **Deferred**. Migrations still need the owner to review the SQL before they run on any shared or demo database.
+
+
 > Planning docs for an iOS-first React Native (Expo SDK 58) client of the existing MarketPlace C2C marketplace, built in a pnpm + Turborepo monorepo next to the existing web app and Express API. The mobile app talks to Postgres **only** through the existing API, the web app keeps working unchanged, and every API change is additive.
 > Date: 2026-12-09. Status words: **Accepted** (tech lead decided) and **Proposed — pending owner approval** (needs the product owner). Inputs: `docs/discovery/*`, `docs/research/*`, `docs/product/*`.
 

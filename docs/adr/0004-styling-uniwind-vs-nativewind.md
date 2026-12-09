@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | **Proposed — pending owner approval** |
+| Status | **Accepted** (owner approved MIGRATION_PLAN D1–D14 on 2026-12-09), conditional on the Phase 1 Uniwind spike |
 | Date | 2026-12-09 |
 | Deciders | Tech lead + product owner |
 | Related | [0005](0005-design-tokens.md), [accessibility-i18n.md](../architecture/accessibility-i18n.md), [performance.md](../architecture/performance.md) |

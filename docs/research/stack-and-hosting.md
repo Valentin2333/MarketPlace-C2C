@@ -825,3 +825,13 @@
 
 ### OWASP
 - https://cheatsheetseries.owasp.org/cheatsheets/HTML5_Security_Cheat_Sheet.html
+
+
+---
+
+## Errata (2026-12-09, from the documentation agent's later official-source check)
+
+| Item | Correction | Source |
+|---|---|---|
+| Cloudflare R2 storage price | $0.0185 per GB-month, not $0.015; a price change is announced for 15 Mar 2027 | See `docs/pdf/src/99-sources.md` (hosting and pricing range S131–S154) |
+| Render plan names | Plan names have changed since this note was written; use the names in `docs/pdf/src/10-costs-and-accounts.md` | same |

@@ -1,5 +1,8 @@
 # Backend changes (apps/api) for the iOS app and web preview
 
+> **Status update (2026-12-09):** the owner approved every decision in `MIGRATION_PLAN.md` (D1–D14) as recommended. Items marked **Proposed** in this folder are now **approved scope**, unless they are also marked **Roadmap** or **Deferred**. Migrations still need the owner to review the SQL before they run on any shared or demo database.
+
+
 > Every API change the mobile app needs, each with a stable ID (**BC-01…BC-27**), rationale, compatibility argument, test plan and approval flag. All changes are **additive or opt-in**: the web app (`apps/web`) keeps working unchanged, its tests keep passing, and raw `pg` SQL stays.
 > Sources: gaps #1–#25 in `docs/discovery/backend.md` §12, the tech lead's list, `MIGRATION_PLAN.md` §7 (B1–B18), the lead decisions in `docs/product/README.md`, and the proposed endpoints in `docs/product/flows.md` §25. Migrations below are **DRAFT, NOT APPLIED, requires owner review**.
 
