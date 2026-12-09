@@ -1,0 +1,10 @@
+packages:
+  - apps/*
+  - packages/*
+  - tooling/*
+
+# pnpm 12 blocks dependency build scripts unless they are listed here
+# (strictDepBuilds is on by default, so an unlisted script fails the install).
+# Add a package only after checking what its script does.
+allowBuilds:
+  esbuild: true # verifies/links its platform binary (vite, vitest, tsx)

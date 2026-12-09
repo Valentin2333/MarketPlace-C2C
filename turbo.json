@@ -1,0 +1,42 @@
+{
+  "$schema": "./node_modules/turbo/schema.json",
+  "globalDependencies": [".nvmrc", "tooling/tsconfig/*.json"],
+  "tasks": {
+    "lint": {
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/biome.json"]
+    },
+    "typecheck": {
+      "dependsOn": ["^build"]
+    },
+    "build": {
+      "dependsOn": ["^build"],
+      "outputs": ["dist/**"]
+    },
+    "test": {
+      "dependsOn": ["^build"]
+    },
+    "@marketplace/web#build": {
+      "dependsOn": ["^build"],
+      "env": ["VITE_*"],
+      "outputs": ["dist/**"]
+    },
+    "@marketplace/api#test": {
+      "dependsOn": ["^build"],
+      "cache": false,
+      "passThroughEnv": [
+        "DATABASE_URL",
+        "PORT",
+        "FRONTEND_ORIGIN",
+        "JWT_SECRET",
+        "GMAIL_*",
+        "R2_*",
+        "GOOGLE_CLIENT_ID",
+        "TURNSTILE_SECRET_KEY"
+      ]
+    },
+    "dev": {
+      "cache": false,
+      "persistent": true
+    }
+  }
+}
