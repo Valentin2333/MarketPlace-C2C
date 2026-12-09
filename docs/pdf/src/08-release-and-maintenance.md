@@ -58,7 +58,7 @@ flowchart TB
     NB["Hotfix branch from the release tag"]
     BLD["Production build and TestFlight"]
     EXP["Submit with an expedited<br>review request"]
-    REL["Release; merge fix back to main"]
+    REL["Release, then merge<br>the fix back to main"]
     BUG --> Q
     Q -- "yes" --> OTA1
     OTA1 --> OTA2
@@ -149,7 +149,7 @@ flowchart TB
     RBK["OTA rollback<br>or revert the rollout"]
     PAU["Pause the phased release"]
     HFX["Hotfix build<br>expedited review"]
-    COM["Tell the owner;<br>reply to affected reviews"]
+    COM["Tell the owner and<br>reply to affected reviews"]
     PMR["Post-incident review<br>and follow-up tasks"]
     ALERT --> TRI
     TRI --> CAUSE
