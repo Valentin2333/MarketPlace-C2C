@@ -6,16 +6,19 @@
     "node": ">=24.3 <25"
   },
   "scripts": {
-    "lint": "turbo run lint",
+    "lint": "biome ci . && pnpm run lint:comments",
+    "lint:comments": "tsx tooling/scripts/check-no-comments.ts",
     "format": "biome check --write .",
     "typecheck": "turbo run typecheck",
     "test": "turbo run test",
     "build": "turbo run build",
-    "check": "turbo run lint typecheck test build",
+    "check": "pnpm run lint && turbo run typecheck test build",
     "docs:pdf": "echo \"docs:pdf is not yet implemented\""
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.10",
-    "turbo": "2.11.14"
+    "tsx": "catalog:",
+    "turbo": "2.11.14",
+    "typescript": "catalog:"
   }
 }
