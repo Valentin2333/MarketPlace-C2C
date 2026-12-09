@@ -24,7 +24,7 @@ flowchart TB
         I3["Universal Links"]
         I4["Sign in with Apple"]
     end
-    subgraph AND["Android specific"]
+    subgraph ANDR["Android specific"]
         A1["Material 3 look and icons"]
         A2["Keystore, FCM push"]
         A3["App Links and assetlinks.json"]
@@ -32,7 +32,7 @@ flowchart TB
     end
     SRC --> SAME
     SRC --> IOS
-    SRC --> AND
+    SRC --> ANDR
 ```
 
 *Figure 5.1: Expo compiles the same TypeScript to both platforms. Platform-specific code is kept in `.ios.tsx` / `.android.tsx` / `.native.ts` files behind the same interfaces.*
