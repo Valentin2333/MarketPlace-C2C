@@ -6,7 +6,7 @@ A consumer-to-consumer (C2C) listings platform where anyone can post ads to sell
 **Test email:** test@test.com
 **Test password:** 12345678
 
-This is a monorepo: the frontend lives in [`frontend/`](./frontend), the backend lives in [`backend/`](./backend). Both were originally built against Supabase, then migrated step by step to a fully custom Node/Express/Postgres backend — nothing in the running app talks to Supabase anymore.
+This is a pnpm + Turborepo monorepo: the frontend lives in [`apps/web/`](./apps/web), the backend lives in [`apps/api/`](./apps/api). Both were originally built against Supabase, then migrated step by step to a fully custom Node/Express/Postgres backend — nothing in the running app talks to Supabase anymore.
 
 ---
 
@@ -47,22 +47,28 @@ This is a monorepo: the frontend lives in [`frontend/`](./frontend), the backend
 
 Setup, environment variables, available scripts, testing instructions, and deployment steps live in each folder's own README, since the two halves of this project have very different setups:
 
-- **[`frontend/README.md`](./frontend/README.md)** - Vite dev server, `VITE_API_URL`, frontend unit tests, Netlify deployment.
-- **[`backend/README.md`](./backend/README.md)** - Neon/R2/Gmail account setup, all backend env vars, migrations, backend integration tests, Render deployment.
+- **[`apps/web/README.md`](./apps/web/README.md)** - Vite dev server, `VITE_API_URL`, frontend unit tests, Netlify deployment.
+- **[`apps/api/README.md`](./apps/api/README.md)** - Neon/R2/Gmail account setup, all backend env vars, migrations, backend integration tests, Render deployment.
+
+Tooling, workflow and the commands that run everything from the repo root (`pnpm install`, `pnpm check`, `pnpm --filter @marketplace/api test:local`) are in **[CONTRIBUTING.md](./CONTRIBUTING.md)**.
 
 If you're setting this up from scratch, do the backend first (the frontend needs `VITE_API_URL` pointing at a running backend to do anything useful).
 
 ## Project structure
 
 ```
-frontend/     React + Vite app - see frontend/README.md
-backend/      Express + Postgres API, WebSocket server - see backend/README.md
+apps/web/          React + Vite app - see apps/web/README.md
+apps/api/          Express + Postgres API, WebSocket server - see apps/api/README.md
+tooling/tsconfig/  Shared TypeScript configs
+tooling/scripts/   Repository scripts (TypeScript, run with tsx)
+docs/              Architecture, ADRs, runbooks
 ```
 
 ## Deployment
 
-- **Frontend** on Netlify - base directory `frontend`, build command `npm run build`, publish directory `frontend/dist`.
-- **Backend** on Render - root directory `backend`, build command `npm install && npm run build`, start command `npm start`.
+- **Frontend** on Netlify - base directory unset (repo root), package directory `apps/web`, build command `pnpm --filter @marketplace/web build`, publish directory `apps/web/dist`.
+- **Backend** on Render - root directory `apps/api`, build command `corepack enable && pnpm install --frozen-lockfile && pnpm --filter @marketplace/api... build`, start command `node dist/index.js`.
+- Switching the dashboards from the old `frontend`/`backend` layout: [docs/runbooks/merge-day.md](./docs/runbooks/merge-day.md).
 
 Full details, including every environment variable each side needs, are in the respective READMEs above.
 

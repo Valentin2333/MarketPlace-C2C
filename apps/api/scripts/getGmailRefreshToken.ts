@@ -8,7 +8,7 @@ const REDIRECT_URI = "http://localhost:3000/oauth2callback";
 
 if (!CLIENT_ID || !CLIENT_SECRET) {
   console.error(
-    "Set GMAIL_CLIENT_ID and GMAIL_CLIENT_SECRET in backend/.env before running this script.",
+    "Set GMAIL_CLIENT_ID and GMAIL_CLIENT_SECRET in apps/api/.env before running this script.",
   );
   process.exit(1);
 }

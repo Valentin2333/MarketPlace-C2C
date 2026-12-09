@@ -1,19 +1,22 @@
 # MarketPlace C2C - frontend
 
 React + TypeScript + Vite frontend for MarketPlace C2C. Talks to the custom
-Express API in [`../backend`](../backend) - see the [root README](../README.md)
+Express API in [`../api`](../api) (`@marketplace/web` in this pnpm monorepo) - see the [root README](../README.md)
 for the live demo link, full feature list, and overall project overview.
 
 ## Prerequisites
 
-- Node.js 18 or newer
-- The backend running (locally or deployed) - see [`../backend/README.md`](../backend/README.md)
+- Node.js 24 and pnpm 12 - see [CONTRIBUTING.md](../../CONTRIBUTING.md)
+- The backend running (locally or deployed) - see [`../api/README.md`](../api/README.md)
 
 ## Setup
 
 ```bash
-npm install
+pnpm install   # from the repo root
 ```
+
+Commands below run inside `apps/web`; from the repo root use
+`pnpm --filter @marketplace/web <script>`.
 
 Add to `.env` in this folder:
 
@@ -36,7 +39,7 @@ widgets are skipped entirely and the app loads as normal.)
 ## Running
 
 ```bash
-npm run dev
+pnpm run dev
 ```
 
 Starts on the URL Vite prints (by default `http://localhost:5173`).
@@ -45,11 +48,12 @@ Starts on the URL Vite prints (by default `http://localhost:5173`).
 
 | Script | Description |
 | --- | --- |
-| `npm run dev` | Start the Vite dev server |
-| `npm run build` | Type-check and build for production |
-| `npm run preview` | Preview the production build locally |
-| `npm run lint` | Run ESLint over the project |
-| `npm test` | Run unit tests (Vitest) |
+| `pnpm run dev` | Start the Vite dev server |
+| `pnpm run build` | Type-check and build for production |
+| `pnpm run preview` | Preview the production build locally |
+| `pnpm run lint` | Run Biome over the project |
+| `pnpm run typecheck` | Type-check without building |
+| `pnpm test` | Run unit tests (Vitest) |
 
 ## Testing
 
@@ -58,7 +62,7 @@ mapping, URL parsing - no component or browser tests yet. They need no
 external services or database, so:
 
 ```bash
-npm test
+pnpm test
 ```
 
 Test files sit next to the code they test (e.g. `src/lib/format.test.ts`
@@ -124,8 +128,9 @@ Context + Provider + Hook pattern.
 
 ## Deployment (Netlify)
 
-- **Base directory**: `frontend`
-- **Build command**: `npm run build`
-- **Publish directory**: `frontend/dist` (or `dist`, if base directory is already set to `frontend`)
+- **Base directory**: not set (repo root); **Package directory**: `apps/web`
+- **Build command**: `pnpm --filter @marketplace/web build`
+- **Publish directory**: `apps/web/dist`
+- `apps/web/netlify.toml` holds the same build settings; see [docs/runbooks/merge-day.md](../../docs/runbooks/merge-day.md) for the switch from the old `frontend` layout.
 - **Environment variables**: `VITE_API_URL` set to your deployed backend's URL, and `VITE_GOOGLE_CLIENT_ID` for Google sign-in. Vite bakes these in at build time, so after changing them trigger a fresh deploy ("Clear cache and deploy site").
 - `public/_redirects` sends all paths to `/index.html` so client-side routes resolve on direct navigation and refresh - make sure it's present in the build output.
