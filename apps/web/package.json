@@ -1,5 +1,5 @@
 {
-  "name": "marketplace-c2c",
+  "name": "@marketplace/web",
   "private": true,
   "version": "0.0.0",
   "type": "module",

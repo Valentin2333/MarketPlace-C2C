@@ -1,0 +1,39 @@
+# Root ignore for the pnpm + Turborepo workspace.
+# Per-app .gitignore files (apps/web, apps/api) still apply to their own folders.
+
+# Dependencies
+node_modules/
+
+# Build output and caches
+dist/
+dist-ssr/
+*.tsbuildinfo
+.turbo/
+coverage/
+
+# Env files: real values never get committed; only *.example templates are tracked
+.env*
+!*.example
+
+# Expo / React Native (Continuous Native Generation: native folders are generated)
+.expo/
+apps/mobile/ios/
+apps/mobile/android/
+*.jks
+*.p8
+*.p12
+*.mobileprovision
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.idea/
+
+# Local Claude Code state (per machine)
+.claude/settings.local.json
+.claude/worktrees/
