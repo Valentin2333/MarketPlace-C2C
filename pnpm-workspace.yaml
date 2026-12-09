@@ -3,6 +3,11 @@ packages:
   - packages/*
   - tooling/*
 
+# One version per shared tool. Reference with "catalog:" in package.json.
+catalog:
+  typescript: ~6.0.3
+  "@types/node": 24.19.4
+
 # pnpm 12 blocks dependency build scripts unless they are listed here
 # (strictDepBuilds is on by default, so an unlisted script fails the install).
 # Add a package only after checking what its script does.
