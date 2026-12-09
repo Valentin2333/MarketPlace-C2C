@@ -86,7 +86,9 @@ export default function AuthProvider({ children }: { children: ReactNode }) {
     clearTokens();
     setUser(null);
     if (refreshToken) {
-      await logoutRequest(refreshToken).catch(() => {});
+      await logoutRequest(refreshToken).catch(() => {
+        // Best effort: local tokens are already cleared.
+      });
     }
   }, []);
 

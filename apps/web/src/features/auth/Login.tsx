@@ -98,6 +98,7 @@ export default function Login() {
       await resendVerificationRequest(email);
       setResendSent(true);
     } catch {
+      // Best effort: the user can ask for another email.
     } finally {
       setResending(false);
     }

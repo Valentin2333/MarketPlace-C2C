@@ -65,7 +65,9 @@ export function initWebSocketServer(httpServer: Server): void {
         const payload = verifyAuthToken(token);
         userId = payload.sub;
         role = payload.role;
-      } catch {}
+      } catch {
+        // Invalid or expired token: the socket stays anonymous.
+      }
     }
 
     wss.handleUpgrade(req, socket, head, (ws) => {

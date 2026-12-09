@@ -14,7 +14,9 @@ let active = false;
 const listeners = new Map<string, Set<Listener>>();
 
 function dispatch(event: string, payload: unknown): void {
-  listeners.get(event)?.forEach((fn) => fn(payload));
+  listeners.get(event)?.forEach((fn) => {
+    fn(payload);
+  });
 }
 
 function openSocket(): void {
@@ -31,7 +33,9 @@ function openSocket(): void {
     try {
       const { event: name, payload } = JSON.parse(event.data);
       dispatch(name, payload);
-    } catch {}
+    } catch {
+      // Ignore messages that are not valid JSON events.
+    }
   };
 
   socket.onclose = () => {
@@ -51,7 +55,9 @@ function scheduleReconnect(): void {
     if (!active) return;
 
     if (getAccessToken()) {
-      await refreshAccessToken().catch(() => {});
+      await refreshAccessToken().catch(() => {
+        // Reconnect anyway if the refresh fails.
+      });
     }
     openSocket();
     reconnectDelay = Math.min(reconnectDelay * 2, MAX_RECONNECT_DELAY);

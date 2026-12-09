@@ -11,7 +11,7 @@ import {
   type User,
 } from "../db/users.js";
 import { hashPassword, comparePassword } from "./password.js";
-import { verifyGoogleIdToken } from "./google.js";
+import { type GoogleIdentity, verifyGoogleIdToken } from "./google.js";
 import { signAuthToken } from "./jwt.js";
 import {
   issueRefreshToken,
@@ -160,7 +160,7 @@ router.post("/google", loginLimiter, async (req, res) => {
     return;
   }
 
-  let identity;
+  let identity: GoogleIdentity;
   try {
     identity = await verifyGoogleIdToken(credential);
   } catch {

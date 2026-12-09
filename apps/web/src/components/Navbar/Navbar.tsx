@@ -132,6 +132,7 @@ export default function Navbar() {
 
           <button
             ref={hamburgerRef}
+            type="button"
             className={styles.hamburger}
             onClick={() => setMenuOpen((prev) => !prev)}
             aria-label="Toggle menu"

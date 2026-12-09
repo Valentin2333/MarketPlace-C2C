@@ -147,7 +147,9 @@ export default function CreateListingModal({
   };
 
   const clearImages = () => {
-    images.forEach((img) => URL.revokeObjectURL(img.preview));
+    images.forEach((img) => {
+      URL.revokeObjectURL(img.preview);
+    });
     setImages([]);
     setMainId(null);
   };
